@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1e1e2e">
+  <meta name="description" content="Biblioteca personal de series, películas y sagas.">
+  <title>Mi biblioteca · Media Shelf</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand-lockup">
+        <div class="brand-mark"><span>m</span></div>
+        <div><div class="brand-name">media<span>shelf</span></div><div class="brand-caption">tu universo audiovisual</div></div>
+      </div>
+      <div class="nav-caption">BIBLIOTECA</div>
+      <nav class="primary-nav" aria-label="Navegación principal">
+        <button class="nav-item active" data-route="dashboard"><span class="nav-icon">▦</span><span>Resumen</span></button>
+        <button class="nav-item" data-route="library"><span class="nav-icon">▤</span><span>Mi biblioteca</span><span class="nav-count" id="navLibraryCount">—</span></button>
+        <button class="nav-item" data-route="sagas"><span class="nav-icon">⌘</span><span>Sagas</span></button>
+      </nav>
+      <div class="nav-caption nav-caption-spaced">DESCUBRIR</div>
+      <nav class="primary-nav" aria-label="Descubrir">
+        <button class="nav-item" data-route="recommendations"><span class="nav-icon">✦</span><span>Para ti</span></button>
+        <button class="nav-item" data-route="roulette"><span class="nav-icon">◉</span><span>¿Qué veo hoy?</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="privacy-card"><div class="privacy-icon">⌁</div><div><strong>Tu espacio privado</strong><p>Los datos se guardan en tu SQLite local.</p></div></div>
+        <div class="server-status"><span class="status-dot"></span><span id="serverStatus">Conectando con tu biblioteca…</span></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu icon-button" id="menuToggle" aria-label="Abrir navegación">☰</button>
+          <div class="breadcrumb"><span>Tu espacio</span><span class="crumb-sep">/</span><strong id="pageHeading">Resumen</strong></div>
+        </div>
+        <div class="topbar-actions">
+          <div class="today-label" id="todayLabel"></div>
+          <button class="button button-primary button-compact" id="addWorkButton"><span>＋</span> Añadir obra</button>
+        </div>
+      </header>
+      <section class="page-content" id="viewRoot" aria-live="polite">
+        <div class="loading-state"><div class="loading-spinner"></div><span>Preparando tu biblioteca…</span></div>
+      </section>
+      <footer class="app-footer"><span>MEDIA SHELF <span class="footer-dot">·</span> TU COLECCIÓN, A TU RITMO</span><span>Sin rachas. Sin presión. Solo historias.</span></footer>
+    </main>
+  </div>
+  <div class="modal-layer" id="modalLayer" aria-hidden="true"></div>
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+  <script type="module" src="/static/js/app.js"></script>
+</body>
+</html>
